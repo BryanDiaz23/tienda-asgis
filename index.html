@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Electro ASGIS | Tienda</title>
+  <link rel="stylesheet" href="estilos.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <span><i class="fas fa-phone"></i> 997 324 681</span>
+  <div class="social-links">
+    <a href="https://www.facebook.com/profile.php?id=100046930105429" target="_blank"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://www.instagram.com/asgis_sac/" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.tiktok.com/@asgis_sac" target="_blank"><i class="fab fa-tiktok"></i></a>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="logo">
+    <img src="logo-electro-asgis.png" alt="Electro ASGIS Logo" class="logo-navbar" style="height:80px; padding:6px 0;"/>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Tienda</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <button class="btn-whatsapp" onclick="window.open('https://wa.me/51997324681','_blank')">
+    <i class="fab fa-whatsapp"></i> Cotizar
+  </button>
+  <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Tienda</a>
+  <a href="#contacto">Contacto</a>
+</div>
+
+<!-- HERO -->
+<section class="hero-tienda">
+  <div class="hero-content">
+    <span class="badge">🛒 Tienda Oficial</span>
+    <h1>Nuestros <span>Productos</span></h1>
+    <p>Equipos y materiales de alta calidad para seguridad, electricidad e infraestructura.</p>
+  </div>
+</section>
+
+<!-- FILTROS -->
+<section class="filtros-section">
+  <div class="container">
+    <div class="filtros-bar">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Buscar producto..."/>
+      </div>
+      <div class="filtro-cats" id="filtroCats">
+        <button class="cat-btn active" data-cat="todos">Todos</button>
+      </div>
+      <button class="btn-agregar" id="btnAgregar" style="display:none">
+        <i class="fas fa-plus"></i> Agregar Producto
+      </button>
+      <button class="btn-admin-login" id="btnAdminLogin" title="Acceso administrador" onclick="pedirLogin(null)">
+        <i class="fas fa-user-shield"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- GRID PRODUCTOS -->
+<section class="productos-section">
+  <div class="container">
+    <div class="productos-grid" id="productosGrid"></div>
+    <div class="empty-state" id="emptyState" style="display:none">
+      <i class="fas fa-box-open"></i>
+      <h3>Sin productos disponibles</h3>
+      <p>Agrega el primer producto usando el botón de arriba.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======= MODAL LOGIN ADMIN ======= -->
+<div class="modal-overlay" id="modalLogin">
+  <div class="modal modal-login">
+    <div class="modal-header">
+      <h2><i class="fas fa-user-shield"></i> Acceso Administrador</h2>
+      <button class="modal-close" id="loginClose"><i class="fas fa-times"></i></button>
+    </div>
+    <form id="loginForm" class="modal-form">
+      <div class="login-icon"><i class="fas fa-lock"></i></div>
+      <p class="login-sub">Ingresa la contraseña para gestionar los productos.</p>
+      <div class="form-group pass-group">
+        <label>Contraseña</label>
+        <div class="pass-input-wrap">
+          <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password"/>
+          <button type="button" class="toggle-pass" data-target="loginPass"><i class="fas fa-eye"></i></button>
+        </div>
+        <span class="field-error" id="loginError"></span>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="btnCambiarPass" class="btn-link-pass">¿Cambiar contraseña?</button>
+        <button type="submit" class="btn-guardar"><i class="fas fa-unlock"></i> Ingresar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ======= MODAL CAMBIAR CONTRASEÑA ======= -->
+<div class="modal-overlay" id="modalCambiarPass">
+  <div class="modal modal-login">
+    <div class="modal-header">
+      <h2><i class="fas fa-key"></i> Cambiar Contraseña</h2>
+      <button class="modal-close" id="cambiarPassClose"><i class="fas fa-times"></i></button>
+    </div>
+    <form id="cambiarPassForm" class="modal-form">
+      <div class="form-group pass-group">
+        <label>Contraseña actual</label>
+        <div class="pass-input-wrap">
+          <input type="password" id="cpActual" placeholder="••••••••"/>
+          <button type="button" class="toggle-pass" data-target="cpActual"><i class="fas fa-eye"></i></button>
+        </div>
+      </div>
+      <div class="form-group pass-group">
+        <label>Nueva contraseña</label>
+        <div class="pass-input-wrap">
+          <input type="password" id="cpNueva" placeholder="Mínimo 6 caracteres"/>
+          <button type="button" class="toggle-pass" data-target="cpNueva"><i class="fas fa-eye"></i></button>
+        </div>
+      </div>
+      <div class="form-group pass-group">
+        <label>Repetir nueva contraseña</label>
+        <div class="pass-input-wrap">
+          <input type="password" id="cpRepetir" placeholder="Repite la nueva contraseña"/>
+          <button type="button" class="toggle-pass" data-target="cpRepetir"><i class="fas fa-eye"></i></button>
+        </div>
+      </div>
+      <span class="field-error" id="cpError"></span>
+      <div class="modal-actions" style="justify-content:flex-end">
+        <button type="button" class="btn-cancelar" onclick="cerrarModal('modalCambiarPass')">Cancelar</button>
+        <button type="submit" class="btn-guardar"><i class="fas fa-save"></i> Guardar contraseña</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ======= MODAL AGREGAR / EDITAR ======= -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal modal-form-big">
+    <div class="modal-header">
+      <h2 id="modalTitle"><i class="fas fa-box"></i> Agregar Producto</h2>
+      <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+    </div>
+    <form id="productoForm" class="modal-form">
+      <input type="hidden" id="productoId"/>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre del Producto *</label>
+          <input type="text" id="fNombre" placeholder="Ej: Cámara IP 4MP" required/>
+        </div>
+        <div class="form-group">
+          <label>Categoría *</label>
+          <select id="fCategoria" required>
+            <option value="">Seleccionar...</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Precio (S/) *</label>
+          <input type="number" id="fPrecio" placeholder="0.00" min="0" step="0.01" required/>
+        </div>
+        <div class="form-group">
+          <label>Stock disponible</label>
+          <input type="number" id="fStock" placeholder="0" min="0"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Marca</label>
+          <input type="text" id="fMarca" placeholder="Ej: Hikvision, Bticino..."/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Descripción</label>
+        <textarea id="fDescripcion" placeholder="Descripción del producto..." rows="3"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Imágenes del Producto <span class="label-hint">(hasta 6 fotos desde tu PC)</span></label>
+        <div class="img-upload-area" onclick="document.getElementById('fImagenes').click()">
+          <i class="fas fa-cloud-upload-alt"></i>
+          <span>Haz clic o arrastra imágenes aquí</span>
+          <small>JPG, PNG, WEBP — Puedes subir varias a la vez</small>
+          <input type="file" id="fImagenes" accept="image/*" multiple style="display:none"/>
+        </div>
+        <div class="img-preview-wrap">
+          <div class="img-preview-grid" id="imagenesPreview"></div>
+          <span class="img-count" id="imgCount">0/6 imágenes</span>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancelar" id="btnCancelar">Cancelar</button>
+        <button type="submit" class="btn-guardar"><i class="fas fa-save"></i> Guardar Producto</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ======= MODAL VER DETALLE ======= -->
+<div class="modal-overlay" id="modalDetalle">
+  <div class="modal modal-detalle">
+    <div class="modal-header">
+      <h2 id="detalleTitle">Detalle</h2>
+      <button class="modal-close" id="detalleClose"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="detalle-body" id="detalleBody"></div>
+  </div>
+</div>
+
+<!-- ======= MODAL CONFIRMAR ELIMINAR ======= -->
+<div class="modal-overlay" id="modalEliminar">
+  <div class="modal modal-confirm">
+    <div class="confirm-icon"><i class="fas fa-trash-alt"></i></div>
+    <h3>¿Eliminar producto?</h3>
+    <p>Esta acción no se puede deshacer.</p>
+    <div class="modal-actions">
+      <button class="btn-cancelar" id="cancelEliminar">Cancelar</button>
+      <button class="btn-eliminar" id="confirmarEliminar"><i class="fas fa-trash"></i> Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======= MODAL NUEVA CATEGORÍA ======= -->
+<div class="modal-overlay" id="modalNuevaCat">
+  <div class="modal modal-cat">
+    <div class="modal-header">
+      <h2><i class="fas fa-tag"></i> Nueva Categoría</h2>
+      <button class="modal-close" id="nuevaCatClose"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-form" style="padding:24px;display:flex;flex-direction:column;gap:16px;">
+      <div class="form-group">
+        <label>Nombre de la categoría *</label>
+        <input type="text" id="nuevaCatInput" placeholder="Ej: Automatización, Redes, Herramientas..."/>
+        <span class="field-error" id="nuevaCatError"></span>
+      </div>
+      <div class="modal-actions" style="justify-content:flex-end">
+        <button type="button" class="btn-cancelar" onclick="cerrarModal('modalNuevaCat')">Cancelar</button>
+        <button type="button" class="btn-guardar" id="btnGuardarCat"><i class="fas fa-plus"></i> Agregar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= MODAL ELIMINAR CATEGORÍA ======= -->
+<div class="modal-overlay" id="modalEliminarCat">
+  <div class="modal modal-confirm">
+    <div class="confirm-icon" style="background:rgba(245,197,24,0.12);color:var(--amarillo2)"><i class="fas fa-tag"></i></div>
+    <h3>¿Eliminar categoría?</h3>
+    <p>Categoría: <strong id="delCatNombre"></strong></p>
+    <div id="delCatAviso" style="display:none;background:#fff3cd;border-radius:8px;padding:10px 14px;margin:0 0 8px">
+      <span id="delCatAvisoTxt" style="font-size:0.82rem;color:#856404;font-weight:600;"></span>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancelar" id="cancelEliminarCat">Cancelar</button>
+      <button class="btn-eliminar" id="confirmarEliminarCat"><i class="fas fa-trash"></i> Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer" id="contacto">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="logo-electro-asgis.png" alt="Electro ASGIS" class="logo-footer"/>
+      <p>Equipos y materiales de alta calidad para seguridad, electricidad e infraestructura.</p>
+    </div>
+    <div class="footer-contact">
+      <h4>Contáctanos</h4>
+      <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/51997324681">997 324 681</a></p>
+      <p><i class="fas fa-envelope"></i> info@asgisperu.com</p>
+      <div class="social-links" style="margin-top:12px">
+        <a href="https://www.facebook.com/profile.php?id=100046930105429" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/asgis_sac/" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@asgis_sac" target="_blank"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Electro ASGIS | Diseñado por Bryan Diaz</p>
+  </div>
+</footer>
+
+<script src="js.js"></script>
+</body>
+</html>
